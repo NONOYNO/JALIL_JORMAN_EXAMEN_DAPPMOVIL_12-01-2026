@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:practica_examen1.ViewModels"
+             x:Class="practica_examen1.Views.ProductoDetallePage"
+             x:DataType="viewmodels:ProductoDetalleViewModel"
+             Title="{Binding Title}">
+    
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" 
+              Padding="20" 
+              RowSpacing="15">
+            
+            <!-- Nombre -->
+            <Grid Grid.Row="0" RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Label Text="Nombre *" 
+                       FontSize="16" 
+                       FontAttributes="Bold"
+                       TextColor="#212121"/>
+                <Entry Grid.Row="1"
+                       Text="{Binding Producto.Nombre}"
+                       Placeholder="Ingrese el nombre del producto"
+                       FontSize="16"
+                       BackgroundColor="#F5F5F5"
+                       HeightRequest="45"/>
+            </Grid>
+
+            <!-- Descripción -->
+            <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Label Text="Descripción" 
+                       FontSize="16" 
+                       FontAttributes="Bold"
+                       TextColor="#212121"/>
+                <Editor Grid.Row="1"
+                        Text="{Binding Producto.Descripcion}"
+                        Placeholder="Ingrese la descripción del producto"
+                        FontSize="16"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="100"
+                        AutoSize="TextChanges"/>
+            </Grid>
+
+            <!-- Precio -->
+            <Grid Grid.Row="2" RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Label Text="Precio *" 
+                       FontSize="16" 
+                       FontAttributes="Bold"
+                       TextColor="#212121"/>
+                <Entry Grid.Row="1"
+                       Text="{Binding Producto.Precio}"
+                       Placeholder="0.00"
+                       Keyboard="Numeric"
+                       FontSize="16"
+                       BackgroundColor="#F5F5F5"
+                       HeightRequest="45"/>
+            </Grid>
+
+            <!-- Stock -->
+            <Grid Grid.Row="3" RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Label Text="Stock (Cantidad Disponible) *" 
+                       FontSize="16" 
+                       FontAttributes="Bold"
+                       TextColor="#212121"/>
+                <Entry Grid.Row="1"
+                       Text="{Binding Producto.Stock}"
+                       Placeholder="0"
+                       Keyboard="Numeric"
+                       FontSize="16"
+                       BackgroundColor="#F5F5F5"
+                       HeightRequest="45"/>
+            </Grid>
+
+            <!-- Categoría -->
+            <Grid Grid.Row="4" RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Label Text="Categoría" 
+                       FontSize="16" 
+                       FontAttributes="Bold"
+                       TextColor="#212121"/>
+                <Entry Grid.Row="1"
+                       Text="{Binding Producto.Categoria}"
+                       Placeholder="Ingrese la categoría"
+                       FontSize="16"
+                       BackgroundColor="#F5F5F5"
+                       HeightRequest="45"/>
+            </Grid>
+
+            <!-- Información adicional -->
+            <Grid Grid.Row="5" RowDefinitions="Auto,Auto" RowSpacing="5" IsVisible="{Binding EsNuevo, Converter={StaticResource InverseBoolConverter}}">
+                <Label Text="Información" 
+                       FontSize="16" 
+                       FontAttributes="Bold"
+                       TextColor="#212121"/>
+                <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="5" Padding="10" BackgroundColor="#E3F2FD">
+                    <Label Text="{Binding Producto.FechaCreacion, StringFormat='Fecha de creación: {0:dd/MM/yyyy HH:mm}'}" 
+                           FontSize="14"
+                           TextColor="#1976D2"/>
+                    <Label Grid.Row="1"
+                           Text="{Binding Producto.FechaActualizacion, StringFormat='Última actualización: {0:dd/MM/yyyy HH:mm}'}" 
+                           FontSize="14"
+                           TextColor="#1976D2"
+                           IsVisible="{Binding Producto.FechaActualizacion, Converter={StaticResource IsNotNullConverter}}"/>
+                </Grid>
+            </Grid>
+
+            <!-- Botones -->
+            <Grid Grid.Row="6" ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
+                <Button Grid.Column="0"
+                        Text="Cancelar"
+                        Command="{Binding CancelarCommand}"
+                        BackgroundColor="#9E9E9E"
+                        TextColor="White"
+                        CornerRadius="5"
+                        HeightRequest="50"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+                
+                <Button Grid.Column="1"
+                        Text="{Binding EsNuevo, Converter={StaticResource BoolToTextConverter}, ConverterParameter='Crear|Actualizar'}"
+                        Command="{Binding GuardarCommand}"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        CornerRadius="5"
+                        HeightRequest="50"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+            </Grid>
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator Grid.Row="7"
+                               IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="#512BD4"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>

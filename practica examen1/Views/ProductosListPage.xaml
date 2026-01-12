@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:practica_examen1.ViewModels"
+             xmlns:models="clr-namespace:practica_examen1.Models"
+             x:Class="practica_examen1.Views.ProductosListPage"
+             x:DataType="viewmodels:ProductosListViewModel"
+             Title="{Binding Title}">
+    
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="10">
+        
+        <!-- Barra de búsqueda -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,0,0,10">
+            <Entry Grid.Column="0"
+                   Text="{Binding TerminoBusqueda}"
+                   Placeholder="Buscar productos..."
+                   ReturnCommand="{Binding BuscarCommand}"/>
+            <Button Grid.Column="1"
+                    Text="Buscar"
+                    Command="{Binding BuscarCommand}"
+                    WidthRequest="80"/>
+        </Grid>
+
+        <!-- Botón agregar -->
+        <Button Grid.Row="1"
+                Text="➕ Agregar Producto"
+                Command="{Binding AgregarProductoCommand}"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                CornerRadius="5"
+                Margin="0,0,0,10"
+                HeightRequest="45"/>
+
+        <!-- Lista de productos -->
+        <RefreshView Grid.Row="2" 
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding CargarProductosCommand}">
+            <CollectionView ItemsSource="{Binding Productos}"
+                          SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Producto">
+                        <Grid Padding="10" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ProductosListViewModel}}, Path=EditarProductoCommand}"
+                                                    CommandParameter="{Binding .}"/>
+                            </Grid.GestureRecognizers>
+                            
+                            <Grid Grid.Column="0" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="5">
+                                <Label Grid.Row="0" 
+                                       Text="{Binding Nombre}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold"
+                                       TextColor="#212121"/>
+                                <Label Grid.Row="1" 
+                                       Text="{Binding Descripcion}" 
+                                       FontSize="14"
+                                       TextColor="#757575"
+                                       LineBreakMode="TailTruncation"/>
+                                <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,*">
+                                    <Label Grid.Column="0" 
+                                           Text="Precio: " 
+                                           FontSize="14"
+                                           TextColor="#757575"/>
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding Precio, StringFormat='{0:C}'}" 
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="#512BD4"/>
+                                    <Label Grid.Column="2" 
+                                           Text="Stock: " 
+                                           FontSize="14"
+                                           TextColor="#757575"
+                                           Margin="10,0,0,0"/>
+                                    <Label Grid.Column="3" 
+                                           Text="{Binding Stock}" 
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding Stock, Converter={StaticResource StockColorConverter}}"/>
+                                </Grid>
+                                <Label Grid.Row="3" 
+                                       Text="{Binding Categoria}" 
+                                       FontSize="12"
+                                       TextColor="#9E9E9E"
+                                       FontAttributes="Italic"/>
+                            </Grid>
+                            
+                            <Button Grid.Column="1"
+                                    Text="✏️"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ProductosListViewModel}}, Path=EditarProductoCommand}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#FFC107"
+                                    TextColor="White"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    CornerRadius="25"/>
+                            
+                            <Button Grid.Column="2"
+                                    Text="🗑️"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ProductosListViewModel}}, Path=EliminarProductoCommand}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#F44336"
+                                    TextColor="White"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    CornerRadius="25"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Indicador de carga -->
+        <ActivityIndicator Grid.Row="2"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="#512BD4"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>
